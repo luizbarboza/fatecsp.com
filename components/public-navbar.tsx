@@ -30,8 +30,8 @@ export function PublicNavbar() {
                 </nav>
 
                 <div className="flex items-center gap-4">
-                    <Link href="/dashboard" className="text-sm font-medium text-muted-foreground hover:text-foreground">
-                        Admin Login
+                    <Link href="/sign-in" className="text-sm font-medium text-muted-foreground hover:text-foreground">
+                        Entrar
                     </Link>
                 </div>
             </div>
