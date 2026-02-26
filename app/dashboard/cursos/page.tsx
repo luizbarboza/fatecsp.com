@@ -53,7 +53,7 @@ export default async function CursosPage() {
                                 </TableCell>
                                 <TableCell className="text-right">
                                     <div className="flex justify-end gap-2">
-                                        <Link href={`/cursos/${curso.id}`}>
+                                        <Link href={`/dashboard/cursos/${curso.id}`}>
                                             <Button variant="outline" size="icon">
                                                 <Pencil className="h-4 w-4" />
                                             </Button>

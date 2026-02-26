@@ -45,7 +45,7 @@ export default async function DisciplinasPage() {
                                 <TableCell className="font-medium">{disciplina.nome}</TableCell>
                                 <TableCell className="text-right">
                                     <div className="flex justify-end gap-2">
-                                        <Link href={`/disciplinas/${disciplina.id}`}>
+                                        <Link href={`/dashboard/disciplinas/${disciplina.id}`}>
                                             <Button variant="outline" size="icon">
                                                 <Pencil className="h-4 w-4" />
                                             </Button>

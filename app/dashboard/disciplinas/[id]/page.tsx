@@ -27,7 +27,7 @@ export default async function EditarDisciplinaPage({
     return (
         <div className="flex flex-col gap-6 p-8 max-w-2xl mx-auto w-full">
             <div className="flex items-center gap-4">
-                <Link href="/disciplinas">
+                <Link href="/dashboard/disciplinas">
                     <Button variant="outline" size="icon">
                         <ArrowLeft className="h-4 w-4" />
                     </Button>
@@ -72,7 +72,7 @@ export default async function EditarDisciplinaPage({
                         </div>
 
                         <div className="flex justify-end gap-2 mt-4">
-                            <Link href="/disciplinas">
+                            <Link href="/dashboard/disciplinas">
                                 <Button variant="outline" type="button">
                                     Cancelar
                                 </Button>
