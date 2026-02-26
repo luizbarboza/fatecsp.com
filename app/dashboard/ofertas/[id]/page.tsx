@@ -30,7 +30,10 @@ export default async function EditarOfertaPage({
         notFound()
     }
 
-    const updateOfertaWithId = updateOferta.bind(null, id)
+    const updateOfertaWithId = async (formData: FormData) => {
+        "use server"
+        await updateOferta(id, formData)
+    }
 
     let defaultDiaSemana = oferta.dia_semana ? oferta.dia_semana.toString() : ""
     if (!["1", "2", "3", "4", "5", "6", "7"].includes(defaultDiaSemana)) {

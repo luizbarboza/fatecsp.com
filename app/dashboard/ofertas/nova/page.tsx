@@ -43,7 +43,10 @@ export default async function NovaOfertaPage() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <form action={createOferta} className="flex flex-col gap-4">
+                    <form action={async (formData) => {
+                        "use server"
+                        await createOferta(formData)
+                    }} className="flex flex-col gap-4">
                         <div className="grid gap-2">
                             <Label htmlFor="grade_disciplina_id">Disciplina (Grade)</Label>
                             <Select name="grade_disciplina_id" required>
