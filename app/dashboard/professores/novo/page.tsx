@@ -31,7 +31,10 @@ export default function NovoProfessorPage() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <form action={createProfessor} className="flex flex-col gap-4">
+                    <form action={async (formData) => {
+                        "use server"
+                        await createProfessor(formData)
+                    }} className="flex flex-col gap-4">
                         <div className="grid gap-2">
                             <Label htmlFor="nome">Nome Completo</Label>
                             <Input

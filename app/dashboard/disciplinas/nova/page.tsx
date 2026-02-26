@@ -32,7 +32,10 @@ export default async function NovaDisciplinaPage() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <form action={createDisciplina} className="flex flex-col gap-4">
+                    <form action={async (formData) => {
+                        "use server"
+                        await createDisciplina(formData)
+                    }} className="flex flex-col gap-4">
                         <div className="grid gap-2">
                             <Label htmlFor="nome">Nome da Disciplina</Label>
                             <Input

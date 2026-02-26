@@ -42,7 +42,10 @@ export default async function NovaGradePage() {
                 </CardHeader>
                 <CardContent>
                     {/* @ts-ignore - Supress async action warning */}
-                    <form action={createGrade} className="flex flex-col gap-4">
+                    <form action={async (formData) => {
+                        "use server"
+                        await createGrade(formData)
+                    }} className="flex flex-col gap-4">
                         <div className="grid gap-2">
                             <Label htmlFor="titulo">Título da Grade</Label>
                             <Input

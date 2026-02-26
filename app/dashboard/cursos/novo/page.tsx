@@ -32,7 +32,10 @@ export default function NovoCursoPage() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <form action={createCurso} className="flex flex-col gap-4">
+                    <form action={async (formData) => {
+                        "use server"
+                        await createCurso(formData)
+                    }} className="flex flex-col gap-4">
                         <div className="grid gap-2">
                             <Label htmlFor="nome">Nome do Curso</Label>
                             <Input

@@ -20,8 +20,10 @@ export default async function EditarCursoPage({
         notFound()
     }
 
-    const updateCursoWithId = updateCurso.bind(null, id)
-
+    const updateCursoWithId = async (formData: FormData) => {
+        "use server"
+        await updateCurso(id, formData)
+    }
     return (
         <div className="flex flex-col gap-6 p-8 max-w-2xl mx-auto w-full">
             <div className="flex items-center gap-4">
