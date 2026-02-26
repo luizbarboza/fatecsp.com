@@ -99,12 +99,13 @@ $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 -- Permite que os membros admins vejam quem são os outros administradores
 CREATE POLICY "Leitura de admins restrita aos próprios membros admins" 
 ON public.membros_admins FOR SELECT TO authenticated
-USING (auth.uid() IN (SELECT user_id FROM public.membros_admins));
+USING (public.is_admin());
 
 -- Permite que membros admins possam promover outros usuários a admin (ou remover)
 CREATE POLICY "Gerenciamento de admins restrito aos próprios membros admins" 
 ON public.membros_admins FOR ALL TO authenticated
-USING (auth.uid() IN (SELECT user_id FROM public.membros_admins));
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
 
 -- POLÍTICAS DE ESCRITA (Apenas para membros admins)
 -- (Repita este padrão para as outras tabelas conforme necessário)
