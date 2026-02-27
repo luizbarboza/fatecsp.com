@@ -1,7 +1,9 @@
 import { getPublicCursos } from "@/app/actions"
 import { SearchInput } from "@/components/search-input"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { GraduationCap } from "lucide-react"
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
+import { GraduationCap, ArrowRight } from "lucide-react"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
 
 export default async function CursosPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
     const { q } = await searchParams
@@ -39,6 +41,14 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
                                     {curso.descricao || "Sem descrição disponível."}
                                 </p>
                             </CardContent>
+                            <CardFooter>
+                                <Link href={`/grades?curso_id=${curso.id}`} className="w-full">
+                                    <Button variant="outline" className="w-full justify-between">
+                                        Ver Grades Curriculares
+                                        <ArrowRight className="h-4 w-4" />
+                                    </Button>
+                                </Link>
+                            </CardFooter>
                         </Card>
                     ))}
                 </div>

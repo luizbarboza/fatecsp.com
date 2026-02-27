@@ -1,7 +1,9 @@
 import { getPublicDisciplinas } from "@/app/actions"
 import { SearchInput } from "@/components/search-input"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { BookOpen } from "lucide-react"
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
+import { BookOpen, ArrowRight } from "lucide-react"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
 
 export default async function DisciplinasPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
     const { q } = await searchParams
@@ -39,6 +41,14 @@ export default async function DisciplinasPage({ searchParams }: { searchParams: 
                                     {disciplina.ementa || "Sem ementa disponível."}
                                 </p>
                             </CardContent>
+                            <CardFooter>
+                                <Link href={`/ofertas?disciplina_id=${disciplina.id}`} className="w-full">
+                                    <Button variant="outline" className="w-full justify-between">
+                                        Ver Horários Ofertados
+                                        <ArrowRight className="h-4 w-4" />
+                                    </Button>
+                                </Link>
+                            </CardFooter>
                         </Card>
                     ))}
                 </div>

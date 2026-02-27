@@ -2,7 +2,7 @@
 
 import { createClient } from "@/utils/supabase/server"
 
-export async function getPublicOfertas(query?: string) {
+export async function getPublicOfertas(query?: string, disciplinaId?: string) {
   const supabase = await createClient()
   let dbQuery = supabase
     .from("ofertas_disciplinas")
@@ -36,8 +36,9 @@ export async function getPublicOfertas(query?: string) {
   }
 
   // Filtrar em memória se necessário para garantir o funcionamento com joins comleplexos no ilike
+  let filteredData = data || []
   if (query) {
-    return data?.filter(d => {
+    filteredData = filteredData.filter(d => {
       // @ts-ignore
       const disc = d.grade_disciplinas?.disciplinas?.nome?.toLowerCase() || "";
       // @ts-ignore
@@ -49,10 +50,17 @@ export async function getPublicOfertas(query?: string) {
 
       const term = query.toLowerCase();
       return disc.includes(term) || prof.includes(term) || curso.includes(term) || grade.includes(term);
-    }) || []
+    })
   }
 
-  return data
+  if (disciplinaId) {
+    filteredData = filteredData.filter(d => {
+      // @ts-ignore
+      return d.grade_disciplinas?.disciplina_id === disciplinaId
+    })
+  }
+
+  return filteredData
 }
 
 export async function getPublicCursos(query?: string) {
@@ -97,7 +105,7 @@ export async function getPublicDisciplinas(query?: string) {
   return data
 }
 
-export async function getPublicGrades(query?: string) {
+export async function getPublicGrades(query?: string, cursoId?: string) {
   const supabase = await createClient()
   let dbQuery = supabase
     .from("grades_curriculares")
@@ -109,6 +117,10 @@ export async function getPublicGrades(query?: string) {
 
   if (query) {
     dbQuery = dbQuery.ilike('titulo', `%${query}%`)
+  }
+
+  if (cursoId) {
+    dbQuery = dbQuery.eq("curso_id", cursoId)
   }
 
   const { data, error } = await dbQuery

@@ -6,18 +6,24 @@ import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
-export default async function GradesPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-    const { q } = await searchParams
-    const grades = await getPublicGrades(q)
+export default async function GradesPage({ searchParams }: { searchParams: Promise<{ q?: string, curso_id?: string }> }) {
+    const { q, curso_id } = await searchParams
+    const grades = await getPublicGrades(q, curso_id)
 
     return (
         <div className="container mx-auto py-8 px-4 flex flex-col gap-8">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-muted/30 p-8 rounded-xl border">
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight mb-2">Grades Curriculares</h1>
-                    <p className="text-muted-foreground text-lg">
+                    <p className="text-muted-foreground text-lg mb-2">
                         Consulte as matrizes curriculares e a distribuição de disciplinas por semestre.
                     </p>
+                    {curso_id && (
+                        <div className="text-sm text-primary flex items-center gap-2">
+                            <span>Filtrando por curso.</span>
+                            <Link href="/grades" className="underline hover:text-primary/80">Limpar filtro</Link>
+                        </div>
+                    )}
                 </div>
                 <div className="w-full md:w-auto mt-4 md:mt-0">
                     <SearchInput />

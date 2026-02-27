@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/card"
 import { BookOpen, MapPin, Clock, CalendarDays, User } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import Link from "next/link"
 
 const diasSemana: Record<number, string> = {
     1: "Domingo",
@@ -23,19 +24,25 @@ const diasSemana: Record<number, string> = {
 export default async function PublicHome({
     searchParams,
 }: {
-    searchParams: Promise<{ q?: string }>
+    searchParams: Promise<{ q?: string, disciplina_id?: string }>
 }) {
-    const { q } = await searchParams
-    const ofertas = await getPublicOfertas(q)
+    const { q, disciplina_id } = await searchParams
+    const ofertas = await getPublicOfertas(q, disciplina_id)
 
     return (
         <div className="container mx-auto py-8 px-4 flex flex-col gap-8">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-muted/30 p-8 rounded-xl border">
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight mb-2">Quadro de Horários</h1>
-                    <p className="text-muted-foreground text-lg">
+                    <p className="text-muted-foreground text-lg mb-2">
                         Encontre disciplinas, turmas e horários ofertados neste semestre.
                     </p>
+                    {disciplina_id && (
+                        <div className="text-sm text-primary flex items-center gap-2">
+                            <span>Filtrando por disciplina selecionada.</span>
+                            <Link href="/ofertas" className="underline hover:text-primary/80">Limpar filtro</Link>
+                        </div>
+                    )}
                 </div>
                 <div className="w-full md:w-auto mt-4 md:mt-0">
                     <SearchInput />
