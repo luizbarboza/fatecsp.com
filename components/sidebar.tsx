@@ -14,11 +14,11 @@ const navigation = [
     { name: "Ofertas", href: "/dashboard/ofertas", icon: CalendarDays },
 ]
 
-export function Sidebar() {
+export function Sidebar({ className }: { className?: string }) {
     const pathname = usePathname()
 
     return (
-        <div className="flex h-full w-64 flex-col border-r bg-muted/40">
+        <div className={cn("flex h-full w-full flex-col border-r bg-muted/40", className)}>
             <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
                 <Link href="/" className="flex items-center gap-2 font-semibold">
                     <span className="font-semibold text-lg">fatecsp.com</span>

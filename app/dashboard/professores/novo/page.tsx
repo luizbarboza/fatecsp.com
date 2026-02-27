@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 
 export default function NovoProfessorPage() {
     return (
-        <div className="flex flex-col gap-6 p-8 max-w-2xl mx-auto w-full">
+        <div className="flex flex-col gap-6 max-w-2xl mx-auto w-full">
             <div className="flex items-center gap-4">
                 <Link href="/dashboard/professores">
                     <Button variant="outline" size="icon">

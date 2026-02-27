@@ -4,7 +4,7 @@ import Link from "next/link"
 
 export default function Home() {
     return (
-        <div className="flex flex-col gap-6 p-8">
+        <div className="flex flex-col gap-6">
             <div>
                 <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
                 <p className="text-muted-foreground">
