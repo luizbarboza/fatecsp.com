@@ -218,6 +218,8 @@ export default async function GradeHorariosPage({ params }: { params: Promise<{ 
                                                                                     <div key={oferta.id} className="p-2 rounded-md bg-primary/5 border border-primary/20 text-xs text-left">
                                                                                         <div className="font-semibold text-primary mb-1">
                                                                                             {/* @ts-ignore */}
+                                                                                            {oferta.grade_disciplinas?.disciplinas?.codigo ? <span className="font-mono text-[10px] block opacity-70 mb-0.5">{oferta.grade_disciplinas.disciplinas.codigo}</span> : null}
+                                                                                            {/* @ts-ignore */}
                                                                                             {oferta.grade_disciplinas?.disciplinas?.nome}
                                                                                         </div>
                                                                                         {/* @ts-ignore */}

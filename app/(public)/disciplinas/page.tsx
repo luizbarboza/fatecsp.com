@@ -1,9 +1,10 @@
 import { getPublicDisciplinas } from "@/app/actions"
 import { SearchInput } from "@/components/search-input"
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
-import { BookOpen, ArrowRight } from "lucide-react"
+import { ArrowRight, BookOpen } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
 
 export default async function DisciplinasPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
     const { q } = await searchParams
@@ -34,7 +35,10 @@ export default async function DisciplinasPage({ searchParams }: { searchParams: 
                         <Card key={disciplina.id} className="overflow-hidden hover:shadow-md transition-shadow">
                             <div className="h-2 bg-primary w-full" />
                             <CardHeader>
-                                <CardTitle className="text-xl">{disciplina.nome}</CardTitle>
+                                <CardTitle className="text-xl flex items-center gap-2">
+                                    {disciplina.codigo ? <Badge variant="outline" className="font-mono text-sm">{disciplina.codigo}</Badge> : null}
+                                    {disciplina.nome}
+                                </CardTitle>
                             </CardHeader>
                             <CardContent>
                                 <p className="text-muted-foreground text-sm line-clamp-4">

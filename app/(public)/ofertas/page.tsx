@@ -89,7 +89,10 @@ export default async function PublicHome({
                                             )}
                                         </div>
                                     </div>
-                                    <CardTitle className="text-xl line-clamp-2">{disciplinaNome}</CardTitle>
+                                    <CardTitle className="text-xl line-clamp-2">
+                                        {oferta.grade_disciplinas?.disciplinas?.codigo ? <Badge variant="outline" className="mr-2 font-mono text-sm">{oferta.grade_disciplinas.disciplinas.codigo}</Badge> : null}
+                                        {disciplinaNome}
+                                    </CardTitle>
                                 </CardHeader>
                                 <CardContent className="grid gap-4 text-sm">
 

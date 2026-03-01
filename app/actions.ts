@@ -11,7 +11,8 @@ export async function getPublicOfertas(query?: string, disciplinaId?: string) {
       grade_disciplinas (
         semestre,
         disciplinas (
-          nome
+          nome,
+          codigo
         ),
         grades_curriculares (
           titulo,
@@ -180,7 +181,8 @@ export async function getPublicOfertasByGradeId(gradeId: string) {
         grade_id,
         semestre,
         disciplinas (
-          nome
+          nome,
+          codigo
         )
       ),
       professores ( nome )

@@ -233,6 +233,8 @@ export default async function GradeHorariosDashboardPage({ params }: { params: P
                                                                                         <div className="relative z-10 pointer-events-none">
                                                                                             <div className="font-semibold text-primary mb-1 pr-8">
                                                                                                 {/* @ts-ignore */}
+                                                                                                {oferta.grade_disciplinas?.disciplinas?.codigo ? <span className="font-mono text-[10px] block opacity-70 mb-0.5">{oferta.grade_disciplinas.disciplinas.codigo}</span> : null}
+                                                                                                {/* @ts-ignore */}
                                                                                                 {oferta.grade_disciplinas?.disciplinas?.nome}
                                                                                             </div>
                                                                                             {/* @ts-ignore */}

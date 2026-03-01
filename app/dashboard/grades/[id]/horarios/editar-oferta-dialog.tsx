@@ -74,6 +74,8 @@ export function EditarOfertaDialog({ children, gradeId, oferta, gradeDisciplinas
                                 {gradeDisciplinas.map((gd) => (
                                     <SelectItem key={gd.id} value={gd.id}>
                                         {/* @ts-ignore */}
+                                        {gd.disciplinas?.codigo ? `${gd.disciplinas.codigo} - ` : ''}
+                                        {/* @ts-ignore */}
                                         {gd.disciplinas?.nome} {gd.semestre ? `(${gd.semestre}º Sem)` : ''}
                                     </SelectItem>
                                 ))}

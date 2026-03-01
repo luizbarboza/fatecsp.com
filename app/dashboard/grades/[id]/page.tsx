@@ -180,6 +180,8 @@ export default async function EditarGradePage({
                                         </TableCell>
                                         <TableCell className="font-medium">
                                             {/* @ts-ignore */}
+                                            {gd.disciplinas?.codigo ? <Badge variant="outline" className="mr-2 font-mono text-xs">{gd.disciplinas.codigo}</Badge> : null}
+                                            {/* @ts-ignore */}
                                             {gd.disciplinas?.nome}
                                         </TableCell>
                                         <TableCell className="text-right">

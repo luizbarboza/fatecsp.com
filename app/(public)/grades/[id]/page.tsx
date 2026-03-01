@@ -70,7 +70,10 @@ export default async function GradeDetailsPage({ params }: { params: Promise<{ i
                                                 <BookOpen className="h-6 w-6 text-primary" />
                                             </div>
                                             <div className="flex-1">
-                                                <h3 className="font-semibold text-lg">{gd.disciplinas?.nome}</h3>
+                                                <h3 className="font-semibold text-lg flex items-center gap-2">
+                                                    {gd.disciplinas?.codigo ? <Badge variant="outline" className="font-mono text-sm">{gd.disciplinas.codigo}</Badge> : null}
+                                                    {gd.disciplinas?.nome}
+                                                </h3>
                                                 {gd.disciplinas?.ementa && (
                                                     <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
                                                         {gd.disciplinas.ementa}

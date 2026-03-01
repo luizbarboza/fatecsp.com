@@ -122,7 +122,8 @@ export async function getGradeDisciplinas(gradeId: string) {
       *,
       disciplinas (
         nome,
-        ementa
+        ementa,
+        codigo
       )
     `)
         .eq("grade_id", gradeId)
@@ -143,7 +144,8 @@ export async function getTodasGradeDisciplinas() {
         .select(`
       *,
       disciplinas (
-        nome
+        nome,
+        codigo
       ),
       grades_curriculares(
         titulo
@@ -207,7 +209,8 @@ export async function getGradeOfertas(gradeId: string) {
                 grade_id,
                 semestre,
                 disciplinas (
-                    nome
+                    nome,
+                    codigo
                 )
             ),
             professores ( nome )
