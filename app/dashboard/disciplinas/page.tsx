@@ -35,6 +35,7 @@ export default async function DisciplinasPage() {
                 <Table>
                     <TableHeader>
                         <TableRow>
+                            <TableHead>Código</TableHead>
                             <TableHead>Nome</TableHead>
                             <TableHead className="text-right">Ações</TableHead>
                         </TableRow>
@@ -42,7 +43,8 @@ export default async function DisciplinasPage() {
                     <TableBody>
                         {disciplinas.map((disciplina) => (
                             <TableRow key={disciplina.id}>
-                                <TableCell className="font-medium">{disciplina.nome}</TableCell>
+                                <TableCell className="font-medium">{disciplina.codigo || "-"}</TableCell>
+                                <TableCell>{disciplina.nome}</TableCell>
                                 <TableCell className="text-right">
                                     <div className="flex justify-end gap-2">
                                         <Link href={`/dashboard/disciplinas/${disciplina.id}`}>
@@ -64,7 +66,7 @@ export default async function DisciplinasPage() {
                         ))}
                         {disciplinas.length === 0 && (
                             <TableRow>
-                                <TableCell colSpan={2} className="text-center text-muted-foreground">
+                                <TableCell colSpan={3} className="text-center text-muted-foreground">
                                     Nenhuma disciplina encontrada.
                                 </TableCell>
                             </TableRow>

@@ -39,6 +39,7 @@ export async function getDisciplinaById(id: string) {
 
 export async function createDisciplina(formData: FormData) {
     const nome = formData.get("nome") as string
+    const codigo = formData.get("codigo") as string | null
     const ementa = formData.get("ementa") as string | null
 
     if (!nome) {
@@ -48,7 +49,7 @@ export async function createDisciplina(formData: FormData) {
     const supabase = await createClient()
     const { error } = await supabase
         .from("disciplinas")
-        .insert([{ nome, ementa }])
+        .insert([{ nome, codigo, ementa }])
 
     if (error) {
         console.error("Erro ao criar disciplina:", error)
@@ -61,6 +62,7 @@ export async function createDisciplina(formData: FormData) {
 
 export async function updateDisciplina(id: string, formData: FormData) {
     const nome = formData.get("nome") as string
+    const codigo = formData.get("codigo") as string | null
     const ementa = formData.get("ementa") as string | null
 
     if (!nome) {
@@ -70,7 +72,7 @@ export async function updateDisciplina(id: string, formData: FormData) {
     const supabase = await createClient()
     const { error } = await supabase
         .from("disciplinas")
-        .update({ nome, ementa })
+        .update({ nome, codigo, ementa })
         .eq("id", id)
 
     if (error) {

@@ -61,6 +61,16 @@ export default async function EditarDisciplinaPage({
                         </div>
 
                         <div className="grid gap-2">
+                            <Label htmlFor="codigo">Código (opcional)</Label>
+                            <Input
+                                id="codigo"
+                                name="codigo"
+                                defaultValue={disciplina.codigo || ""}
+                                placeholder="Ex: ILP010"
+                            />
+                        </div>
+
+                        <div className="grid gap-2">
                             <Label htmlFor="ementa">Ementa (opcional)</Label>
                             <Textarea
                                 id="ementa"

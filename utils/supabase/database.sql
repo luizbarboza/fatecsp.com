@@ -25,6 +25,7 @@ CREATE TABLE public.grades_curriculares (
 CREATE TABLE public.disciplinas (
     id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
     nome TEXT NOT NULL,
+    codigo TEXT NOT NULL,
     ementa TEXT,
     criado_em TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc', now())
 );
