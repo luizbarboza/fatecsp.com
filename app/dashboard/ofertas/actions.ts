@@ -68,13 +68,20 @@ export async function createOferta(formData: FormData) {
         .from("ofertas_disciplinas")
         .insert([{ grade_disciplina_id, professor_id, dia_semana, horario_inicio, horario_fim }])
 
+    const returnUrl = formData.get("return_url") as string
+
     if (error) {
         console.error("Erro ao criar oferta:", error)
         return { error: error.message }
     }
 
-    revalidatePath("/dashboard/ofertas")
-    redirect("/dashboard/ofertas")
+    if (returnUrl) {
+        revalidatePath(returnUrl)
+        redirect(returnUrl)
+    } else {
+        revalidatePath("/dashboard/ofertas")
+        redirect("/dashboard/ofertas")
+    }
 }
 
 export async function updateOferta(id: string, formData: FormData) {
@@ -97,16 +104,23 @@ export async function updateOferta(id: string, formData: FormData) {
         .update({ grade_disciplina_id, professor_id, dia_semana, horario_inicio, horario_fim })
         .eq("id", id)
 
+    const returnUrl = formData.get("return_url") as string
+
     if (error) {
         console.error("Erro ao atualizar oferta:", error)
         return { error: error.message }
     }
 
-    revalidatePath("/dashboard/ofertas")
-    redirect("/dashboard/ofertas")
+    if (returnUrl) {
+        revalidatePath(returnUrl)
+        redirect(returnUrl)
+    } else {
+        revalidatePath("/dashboard/ofertas")
+        redirect("/dashboard/ofertas")
+    }
 }
 
-export async function deleteOferta(id: string) {
+export async function deleteOferta(id: string, returnUrl?: string) {
     const supabase = await createClient()
     const { error } = await supabase
         .from("ofertas_disciplinas")
@@ -118,5 +132,9 @@ export async function deleteOferta(id: string) {
         return { error: error.message }
     }
 
-    revalidatePath("/dashboard/ofertas")
+    if (returnUrl) {
+        revalidatePath(returnUrl)
+    } else {
+        revalidatePath("/dashboard/ofertas")
+    }
 }

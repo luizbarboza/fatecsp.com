@@ -196,3 +196,28 @@ export async function removeDisciplinaFromGrade(gradeId: string, id: string) {
 
     revalidatePath(`/dashboard/grades/${gradeId}`)
 }
+
+export async function getGradeOfertas(gradeId: string) {
+    const supabase = await createClient()
+    const { data, error } = await supabase
+        .from("ofertas_disciplinas")
+        .select(`
+            *,
+            grade_disciplinas!inner (
+                grade_id,
+                semestre,
+                disciplinas (
+                    nome
+                )
+            ),
+            professores ( nome )
+        `)
+        .eq("grade_disciplinas.grade_id", gradeId)
+
+    if (error) {
+        console.error("Erro ao buscar ofertas por grade:", error)
+        return []
+    }
+
+    return data
+}
