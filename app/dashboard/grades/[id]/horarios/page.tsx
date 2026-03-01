@@ -2,6 +2,7 @@ import { getGradeById, getGradeOfertas, getGradeDisciplinas } from "../../action
 import { getProfessores } from "@/app/dashboard/professores/actions"
 import { deleteOferta } from "@/app/dashboard/ofertas/actions"
 import { EditarOfertaDialog } from "./editar-oferta-dialog"
+import { NovaOfertaDialog } from "./nova-oferta-dialog"
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -84,7 +85,7 @@ export default async function GradeHorariosDashboardPage({ params }: { params: P
 
     return (
         <div className="flex flex-col gap-6">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 p-4 -mx-4 sm:-mx-0 sm:p-0 sm:py-4 border-b sm:border-b-0 shadow-sm sm:shadow-none">
                 <div className="flex items-center gap-4">
                     <Link href="/dashboard/grades">
                         <Button variant="outline" size="icon">
@@ -105,12 +106,12 @@ export default async function GradeHorariosDashboardPage({ params }: { params: P
                             Editar Grade
                         </Button>
                     </Link>
-                    <Link href={`/dashboard/grades/${grade.id}/horarios/nova`}>
-                        <Button>
-                            <Plus className="mr-2 h-4 w-4" />
-                            Nova Oferta
-                        </Button>
-                    </Link>
+                    <NovaOfertaDialog
+                        gradeId={grade.id}
+                        gradeTitulo={grade.titulo}
+                        gradeDisciplinas={gradeDisciplinas}
+                        professores={professores}
+                    />
                 </div>
             </div>
 

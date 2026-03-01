@@ -79,7 +79,7 @@ export default async function GradeHorariosPage({ params }: { params: Promise<{ 
 
     return (
         <div className="container mx-auto py-8 px-4 flex flex-col gap-8">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-muted/30 p-8 rounded-xl border">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-muted/30 p-8 rounded-xl border sticky top-0 z-50 backdrop-blur-md shadow-md">
                 <div>
                     <div className="flex items-center gap-3 mb-2">
                         <Link href="/grades">
