@@ -169,3 +169,28 @@ export async function getPublicGradeById(id: string) {
     grade_disciplinas: disciplinas || []
   }
 }
+
+export async function getPublicOfertasByGradeId(gradeId: string) {
+  const supabase = await createClient()
+  const { data, error } = await supabase
+    .from("ofertas_disciplinas")
+    .select(`
+      *,
+      grade_disciplinas!inner (
+        grade_id,
+        semestre,
+        disciplinas (
+          nome
+        )
+      ),
+      professores ( nome )
+    `)
+    .eq("grade_disciplinas.grade_id", gradeId)
+
+  if (error) {
+    console.error("Erro ao buscar ofertas por grade:", error)
+    return []
+  }
+
+  return data
+}

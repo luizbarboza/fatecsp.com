@@ -58,11 +58,15 @@ export default async function GradesPage({ searchParams }: { searchParams: Promi
                                     Acesse para ver as disciplinas separadas por semestre.
                                 </p>
                             </CardContent>
-                            <CardFooter>
+                            <CardFooter className="flex gap-2">
                                 <Link href={`/grades/${grade.id}`} className="w-full">
-                                    <Button variant="outline" className="w-full justify-between">
-                                        Ver Disciplinas
-                                        <ArrowRight className="h-4 w-4" />
+                                    <Button variant="outline" className="w-full justify-between px-3">
+                                        Disciplinas
+                                    </Button>
+                                </Link>
+                                <Link href={`/grades/${grade.id}/horarios`} className="w-full">
+                                    <Button variant="default" className="w-full justify-between px-3">
+                                        Horários
                                     </Button>
                                 </Link>
                             </CardFooter>
