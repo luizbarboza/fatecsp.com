@@ -60,7 +60,9 @@ export function NovaOfertaForm({ gradeId, gradeTitulo, gradeDisciplinas, profess
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <form action={createOferta} className="flex flex-col gap-4">
+                    <form action={async (formData) => {
+                        await createOferta(formData)
+                    }} className="flex flex-col gap-4">
                         <div className="grid gap-2 mb-2 p-4 border rounded-md bg-secondary/10">
                             <Label htmlFor="semestre_filtro">Filtrar por Semestre (Opcional)</Label>
                             <Select onValueChange={handleSemestreChange} value={selectedSemestre}>
