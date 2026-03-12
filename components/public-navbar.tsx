@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { BookOpen, GraduationCap, Library, LayoutGrid, CalendarDays } from "lucide-react"
+import { BookOpen, GraduationCap, Library, LayoutGrid, CalendarDays, Map } from "lucide-react"
 
 export function PublicNavbar() {
     return (
@@ -27,6 +27,10 @@ export function PublicNavbar() {
                         <CalendarDays className="h-4 w-4" />
                         Quadro de Horários
                     </Link>
+                    <Link href="/mapa" className="transition-colors hover:text-primary flex items-center gap-2">
+                        <Map className="h-4 w-4" />
+                        Mapa do Campus
+                    </Link>
                 </nav>
 
                 <div className="flex items-center gap-4">
@@ -53,6 +57,10 @@ export function PublicNavbar() {
                 <Link href="/ofertas" className="flex flex-col items-center gap-1 p-1">
                     <CalendarDays className="h-4 w-4" />
                     Horários
+                </Link>
+                <Link href="/mapa" className="flex flex-col items-center gap-1 p-1">
+                    <Map className="h-4 w-4" />
+                    Mapa
                 </Link>
             </div>
         </header>

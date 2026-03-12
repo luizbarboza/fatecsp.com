@@ -34,3 +34,35 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Docker Compose
+
+Sobe toda a infraestrutura (banco, auth, API e app) com hot reload em um único comando:
+
+```bash
+docker compose up
+```
+
+- App: http://localhost:3000
+- Supabase API (proxy): http://localhost:8000
+
+Na primeira execução o `npm install` é feito automaticamente. As migrações do banco rodam automaticamente via `db-setup`.
+
+Para parar e remover tudo (incluindo o volume do banco):
+
+```bash
+docker compose down -v
+```
+
+### Primeiro admin
+
+Após subir o projeto, crie um usuário pela página de cadastro e promova-o a admin diretamente no banco:
+
+```bash
+docker compose exec db psql -U postgres -d postgres
+```
+
+```sql
+INSERT INTO public.membros_admins (user_id)
+VALUES ('<user uuid from auth.users>');
+```
